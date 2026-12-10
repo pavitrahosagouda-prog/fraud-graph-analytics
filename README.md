@@ -1,43 +1,31 @@
-# Fraud Graph Analytics
+# Deep Graph Network Analytics for Syndicated Fraud Detection
 
-A Python-based project designed to analyze financial transactions and identify suspicious activities using graph analytics.
+Zaalima Development internship, Data Analytics Project 3.
 
-## Project Overview
-Fraud Graph Analytics aims to detect potential financial fraud by analyzing relationships between transactions, accounts, and users.
+## What this project does
+Rule-based checks miss fraud rings that spread money across many accounts and shared devices. This project models transactions as a graph and uses graph analytics to find those rings.
 
-## Features
-- Synthetic financial transaction data generation.
-- Transaction data analysis.
-- Graph-based relationship analysis.
-- Suspicious transaction identification.
-- Fraud pattern visualization.
+## Week 1 (done)
+- `generate_data.py` builds a synthetic dataset (accounts, devices, transactions) with one planted fraud ring
+- `build_graph.py` builds the graph in NetworkX, finds devices shared by many accounts, and detects circular money flows
 
-## Technologies Used
-- Python
-- Pandas
-- NetworkX
-- Matplotlib
-- NumPy
+## Graph data model
+- Nodes: `Account`, `Device`
+- Edges: `(Account)-[:SENT {amount}]->(Account)` and `(Account)-[:USES]->(Device)`
 
-## Project Structure
-```text
-fraud-graph-analytics/
-│
-├── data/
-├── generate_data.py
-├── README.md
-└── .gitignore
+## How to run
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install pandas numpy networkx neo4j
+python generate_data.py
+python build_graph.py
 ```
 
-## Current Progress
-- [x] GitHub repository setup
-- [x] Python virtual environment
-- [x] Git configuration
-- [x] Synthetic transaction data generator
-- [ ] Data analysis
-- [ ] Graph construction
-- [ ] Fraud detection
-- [ ] Visualization
+## Result so far
+The cycle detection finds all 8 planted fraud accounts in a closed loop of large transfers.
 
-## Project Status
-In Development.
+## Roadmap
+- Week 2: network metrics, Louvain/Leiden communities, Node2Vec embeddings
+- Week 3: PageRank variants, cycle and flow detection, XGBoost classifier
+- Week 4: dashboard, risk-score API, fraud taxonomy report
